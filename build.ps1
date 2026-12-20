@@ -122,11 +122,12 @@ $updateManifest = [ordered]@{
     sha256      = $sha256
     notes       = $ReleaseNotes
 }
-$updateManifest | ConvertTo-Json -Depth 4 | Set-Content -Path (Join-Path $root "update.json") -Encoding UTF8
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText((Join-Path $root "update.json"), ($updateManifest | ConvertTo-Json -Depth 4), $utf8NoBom)
 
 # 6. Persist version state so next build auto-increments
 $verObj.hasBuiltInitial = $true
-$verObj | ConvertTo-Json | Set-Content -Path $versionFile -Encoding UTF8
+[System.IO.File]::WriteAllText($versionFile, ($verObj | ConvertTo-Json), $utf8NoBom)
 
 $msiInfo = Get-Item $msiOut
 $sizeMb = [Math]::Round($msiInfo.Length / 1MB, 2)
