@@ -24,8 +24,11 @@ public partial class ModePromptWindow : Window
             VersionBadge.Text = $"v{ver.Major}.{ver.Minor}";
         }
 
+        MonitorStatusText.Text = MonitorHelper.GetMonitor1ResolutionLabel();
         RefreshOutputPreview();
-        SourceInitialized += (_, _) => MonitorHelper.CenterOnMonitor1(this);
+
+        // Automatically open fullscreen on Monitor 1 adapted to screen resolution
+        MonitorHelper.AttachFullscreenOnMonitor1(this);
     }
 
     private void RefreshOutputPreview()

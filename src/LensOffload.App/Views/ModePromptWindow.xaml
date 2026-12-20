@@ -2,50 +2,52 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="重影 — 选择本次活动模式"
-        Width="760" Height="470"
+        Width="1280" Height="760"
+        MinWidth="900" MinHeight="600"
         WindowStartupLocation="Manual"
-        ResizeMode="NoResize"
+        ResizeMode="CanResize"
         Background="{StaticResource BgCanvasBrush}"
         Icon="/Assets/app.ico">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="3"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Subtle Chromatic Hairline -->
         <Rectangle Grid.Row="0" Fill="{StaticResource ChongYingAccentGradient}"/>
 
-        <Grid Grid.Row="1" Margin="30,24,30,20">
+        <!-- Centered Adaptive Workspace filling Fullscreen cleanly on any resolution (1366x768 to 4K) -->
+        <Grid Grid.Row="1" Margin="48,36,48,28" MaxWidth="1220" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- Header -->
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,22">
-                <Border Width="54" Height="54" CornerRadius="12" Background="White" Padding="2" Margin="0,0,16,0" BorderBrush="#334155" BorderThickness="1">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,34">
+                <Border Width="72" Height="72" CornerRadius="16" Background="White" Padding="3" Margin="0,0,20,0" BorderBrush="#334155" BorderThickness="1">
                     <Image Source="/Assets/app_icon.png" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="重影" FontSize="25" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
-                        <Border Background="#162838" BorderBrush="#26506B" BorderThickness="1" CornerRadius="5" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="VersionBadge" Text="v1.11" FontSize="11" Foreground="{StaticResource AccentCyanBrush}" FontWeight="SemiBold"/>
+                        <TextBlock Text="重影" FontSize="34" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <Border Background="#162838" BorderBrush="#26506B" BorderThickness="1" CornerRadius="6" Padding="10,3" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="VersionBadge" Text="v1.11" FontSize="13" Foreground="{StaticResource AccentCyanBrush}" FontWeight="SemiBold"/>
                         </Border>
                     </StackPanel>
-                    <TextBlock Text="请选择本次导卡模式，确认后将自动进入全屏工作台并开始监听存储卡"
-                               FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                    <TextBlock Text="请选择本次导卡模式，确认后立即进入全屏工作台并开始监听存储卡"
+                               FontSize="15" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6,0,0"/>
                 </StackPanel>
             </StackPanel>
 
-            <!-- Two Mode Cards: strictly describing ONLY each mode (no camera model clutter) -->
-            <Grid Grid.Row="1">
+            <!-- Two Full-Height Responsive Mode Cards (strictly describing ONLY each mode) -->
+            <Grid Grid.Row="1" MaxHeight="440" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="28"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
@@ -55,7 +57,7 @@
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="CardBorder" Background="{StaticResource CardSurfaceGradient}" BorderBrush="{StaticResource BorderSubtleBrush}"
-                                    BorderThickness="1.5" CornerRadius="14" Padding="22">
+                                    BorderThickness="1.5" CornerRadius="18" Padding="34,30">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
@@ -64,20 +66,20 @@
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
-                                    <Border Grid.Row="0" HorizontalAlignment="Left" Background="#20293A" CornerRadius="6" Padding="10,4" Margin="0,0,0,12">
-                                        <TextBlock Text="标准模式" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
+                                    <Border Grid.Row="0" HorizontalAlignment="Left" Background="#20293A" CornerRadius="6" Padding="12,5" Margin="0,0,0,16">
+                                        <TextBlock Text="标准模式" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold"/>
                                     </Border>
 
-                                    <TextBlock Grid.Row="1" Text="单设备活动" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                                    <TextBlock Grid.Row="1" Text="单设备活动" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
 
-                                    <TextBlock Grid.Row="2" TextWrapping="Wrap" FontSize="13" LineHeight="23" Foreground="{StaticResource TextSecondaryBrush}">
+                                    <TextBlock Grid.Row="2" TextWrapping="Wrap" FontSize="15" LineHeight="28" Foreground="{StaticResource TextSecondaryBrush}">
                                         <Run Text="• 自动新建当日活动文件夹"/><LineBreak/>
                                         <Run Text="• 将卡中当天拍摄的照片与视频直接高速校验拷贝至该目录"/><LineBreak/>
                                         <Run Text="• 校验通过后支持一键删除内存卡原文件（剪切）"/>
                                     </TextBlock>
 
-                                    <Border Grid.Row="3" Background="#222B3B" CornerRadius="8" Padding="12,10" Margin="0,12,0,0">
-                                        <TextBlock Text="进入单设备活动 →" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    <Border Grid.Row="3" Background="#222B3B" CornerRadius="10" Padding="16,13" Margin="0,22,0,0">
+                                        <TextBlock Text="进入单设备活动 →" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="15" Foreground="{StaticResource TextPrimaryBrush}"/>
                                     </Border>
                                 </Grid>
                             </Border>
@@ -97,7 +99,7 @@
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border x:Name="CardBorder" Background="#162230" BorderBrush="#265B6B"
-                                    BorderThickness="1.5" CornerRadius="14" Padding="22">
+                                    BorderThickness="1.5" CornerRadius="18" Padding="34,30">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
@@ -106,20 +108,20 @@
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
-                                    <Border Grid.Row="0" HorizontalAlignment="Left" Background="#123642" CornerRadius="6" Padding="10,4" Margin="0,0,0,12">
-                                        <TextBlock Text="连续换卡 · 自动分类" FontSize="11" Foreground="{StaticResource AccentCyanBrush}" FontWeight="SemiBold"/>
+                                    <Border Grid.Row="0" HorizontalAlignment="Left" Background="#123642" CornerRadius="6" Padding="12,5" Margin="0,0,0,16">
+                                        <TextBlock Text="连续换卡 · 自动分类" FontSize="12" Foreground="{StaticResource AccentCyanBrush}" FontWeight="SemiBold"/>
                                     </Border>
 
-                                    <TextBlock Grid.Row="1" Text="多设备活动" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                                    <TextBlock Grid.Row="1" Text="多设备活动" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,16"/>
 
-                                    <TextBlock Grid.Row="2" TextWrapping="Wrap" FontSize="13" LineHeight="23" Foreground="#B8C7DA">
+                                    <TextBlock Grid.Row="2" TextWrapping="Wrap" FontSize="15" LineHeight="28" Foreground="#B8C7DA">
                                         <Run Text="• 在当日活动目录下按导入设备自动新建子文件夹并分类存放"/><LineBreak/>
                                         <Run Text="• 导完当日素材并校验通过后自动安全弹出存储卡"/><LineBreak/>
                                         <Run Text="• 弹出后可直接插入下一张卡自动继续导入"/>
                                     </TextBlock>
 
-                                    <Border Grid.Row="3" Background="{StaticResource AccentCyanBrush}" CornerRadius="8" Padding="12,10" Margin="0,12,0,0">
-                                        <TextBlock Text="开启多设备活动 →" HorizontalAlignment="Center" FontWeight="Bold" FontSize="13" Foreground="#071319"/>
+                                    <Border Grid.Row="3" Background="{StaticResource AccentCyanBrush}" CornerRadius="10" Padding="16,13" Margin="0,22,0,0">
+                                        <TextBlock Text="开启多设备活动 →" HorizontalAlignment="Center" FontWeight="Bold" FontSize="15" Foreground="#071319"/>
                                     </Border>
                                 </Grid>
                             </Border>
@@ -136,25 +138,35 @@
 
             <!-- Output Directory Preview -->
             <Border Grid.Row="2" Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"
-                    BorderThickness="1" CornerRadius="10" Padding="14,9" Margin="0,16,0,10">
+                    BorderThickness="1" CornerRadius="12" Padding="18,12" Margin="0,26,0,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="保存目录：" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="OutputPreviewText" Grid.Column="1" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}"
-                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="4,0,12,0"/>
+                    <TextBlock Grid.Column="0" Text="保存目录：" FontSize="13.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="OutputPreviewText" Grid.Column="1" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0,16,0"/>
                     <Button Grid.Column="2" Content="更改目录" Style="{StaticResource SecondaryButtonStyle}"
-                            Padding="10,5" FontSize="12" Click="ChangeFolderButton_Click"/>
+                            Padding="14,7" FontSize="13" Click="ChangeFolderButton_Click"/>
                 </Grid>
             </Border>
-
-            <!-- Subtle Credits Footer -->
-            <TextBlock Grid.Row="3"
-                       Text="作者：Галин  |  软件图标：Ho Wing Own（Google Nano Banan 3修改）  |  开发：Google Gemini Neo（Antigravity）"
-                       FontSize="11" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Right"/>
         </Grid>
+
+        <!-- Dedicated Bottom Corner Credits Bar (always visible in fullscreen) -->
+        <Border Grid.Row="2" Background="#0A0D12" BorderBrush="#1E2636" BorderThickness="0,1,0,0" Padding="24,9">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="MonitorStatusText" Grid.Column="0" Text="1号屏全屏"
+                           FontSize="12" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1"
+                           Text="作者：Галин，软件图标：Ho Wing Own（Google Nano Banan 3修改），开发：Google Gemini Neon（Antigravity）"
+                           FontSize="12" Foreground="#CBD5E1" FontWeight="Medium" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

@@ -2,7 +2,7 @@
 
 > **作者**：Галин  
 > **软件图标**：Ho Wing Own（Google Nano Banan 3 修改）  
-> **开发**：Google Gemini Neo（Antigravity）  
+> **开发**：Google Gemini Neon（Antigravity）  
 > **开源协议**：MIT License  
 > **适用系统**：Windows 10 21H2 / 22H2 及 Windows 11（x64 独立运行包，免装 .NET 运行库）
 
@@ -53,7 +53,9 @@
 
 ## 下载与安装
 
-1. 前往本仓库的 [Releases 页面](https://github.com/Jadis038/PhotoCopy/releases/latest) 下载最新 `.msi` 安装包（当前版本：`ChongYing-v1.11-win-x64.msi`，仅 73 MB，内置运行库与 rclone 引擎，双击即装）。
+1. 前往本仓库的 [Releases 页面](https://github.com/Jadis038/PhotoCopy/releases/latest) 下载安装程序（均内置运行库与 rclone 引擎，双击即装）：
+   - **推荐下载（带重影 Logo 图标）**：`ChongYing-v1.11-win-x64-Setup.exe`（74 MB，封装标准 MSI，资源管理器直接显示重影图标）
+   - **纯 MSI 安装包**：`ChongYing-v1.11-win-x64.msi`（73 MB，用于静默部署及自动更新）
 2. 双击 `.msi` 完成安装，安装结束后会自动在桌面放置 **重影** 快捷方式、添加开始菜单入口并尝试自动固定到“开始”。
 
 ---

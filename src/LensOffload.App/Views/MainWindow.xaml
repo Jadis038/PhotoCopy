@@ -369,7 +369,7 @@
         </Grid>
 
         <!-- Bottom Studio Status & Author Credits Bar -->
-        <Border Grid.Row="2" Background="#0A0D12" BorderBrush="#1E2636" BorderThickness="0,1,0,0" Padding="22,6">
+        <Border Grid.Row="2" Background="#0A0D12" BorderBrush="#1E2636" BorderThickness="0,1,0,0" Padding="24,8">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -377,10 +377,10 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock x:Name="FooterHintText" Grid.Column="0"
                            Text="开源协议：MIT License · 仓库：github.com/Jadis038/PhotoCopy"
-                           FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                           FontSize="12" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
                 <TextBlock Grid.Column="1"
-                           Text="作者：Галин  |  软件图标：Ho Wing Own（Google Nano Banan 3修改）  |  开发：Google Gemini Neo（Antigravity）"
-                           FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                           Text="作者：Галин，软件图标：Ho Wing Own（Google Nano Banan 3修改），开发：Google Gemini Neon（Antigravity）"
+                           FontSize="12" Foreground="#CBD5E1" FontWeight="Medium" VerticalAlignment="Center"/>
             </Grid>
         </Border>
     </Grid>

@@ -64,8 +64,7 @@ public partial class MainWindow : Window
             EngineBadge.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(68, 28, 36));
         }
 
-        int screenCount = MonitorHelper.GetAllMonitors().Count;
-        MonitorBadgeText.Text = screenCount > 1 ? $"双屏优化 · 1号屏全屏 ({screenCount}屏)" : "1号屏全屏";
+        MonitorBadgeText.Text = MonitorHelper.GetMonitor1ResolutionLabel();
 
         FilterDatePicker.SelectedDate = _selectedDate;
         SyncQuickOptionsFromSettings();
@@ -79,6 +78,8 @@ public partial class MainWindow : Window
             ScanCardsAndMaybeAutoImport(triggerAutoImport: true);
         };
 
+        // Guarantee true Monitor-1 fullscreen maximization matched to screen resolution & DPI
+        MonitorHelper.AttachFullscreenOnMonitor1(this);
         SourceInitialized += MainWindow_SourceInitialized;
         Loaded += MainWindow_Loaded;
     }
@@ -88,9 +89,6 @@ public partial class MainWindow : Window
 
     private void MainWindow_SourceInitialized(object? sender, EventArgs e)
     {
-        // Auto-fullscreen strictly on Monitor 1 (Primary screen), optimized for dual-monitor setups!
-        MonitorHelper.MaximizeOnMonitor1(this);
-
         if (PresentationSource.FromVisual(this) is HwndSource hwndSource)
         {
             hwndSource.AddHook(WndProc);
