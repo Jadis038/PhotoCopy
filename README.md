@@ -2,7 +2,7 @@
 
 > **作者**：Галин  
 > **软件图标**：Ho Wing Own（Google Nano Banan 3 修改）  
-> **开发**：Google Gemini Neo（Antigravity）  
+> **开发**：Google Gemini Neon（Antigravity）  
 > **开源协议**：MIT License  
 > **适用系统**：Windows 10 21H2 / 22H2 及 Windows 11（x64 独立运行包，免装 .NET 运行库）
 
