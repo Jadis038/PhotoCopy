@@ -112,27 +112,6 @@ $pinScriptFile = Join-Path $root "installer\PinToStart.ps1"
     -o $msiOut
 if ($LASTEXITCODE -ne 0) { throw "WiX MSI 打包失败！" }
 
-# 4b. Also wrap MSI in a WiX Burn Setup.exe so Windows Explorer shows the exact 重影 logo on the installer file!
-$balDll = "$env:USERPROFILE\.wix\local_ext\bal\wixext5\WixToolset.BootstrapperApplications.wixext.dll"
-$bundleWxs = Join-Path $root "installer\Bundle.wxs"
-$logo64 = Join-Path $root "installer\logo64.png"
-if ((Test-Path $balDll) -and (Test-Path $bundleWxs) -and (Test-Path $logo64)) {
-    $setupFileName = "ChongYing-$tag-win-x64-Setup.exe"
-    $setupOut = Join-Path $distDir $setupFileName
-    if (Test-Path $setupOut) { Remove-Item -Force $setupOut }
-    Write-Host "[3b/4] 封装自带重影 Logo 图标的 Setup.exe 安装程序..." -ForegroundColor Yellow
-    & $wixExe build `
-        $bundleWxs `
-        -ext $balDll `
-        -arch x64 `
-        -d "ProductVersion=$msiVer" `
-        -d "IconPath=$iconFile" `
-        -d "LogoPngPath=$logo64" `
-        -d "MsiPath=$msiOut" `
-        -o $setupOut
-    if ($LASTEXITCODE -ne 0) { throw "WiX Setup.exe 封装失败！" }
-}
-
 # 5. Compute SHA-256 & write update.json for mirror-first auto-updater
 $sha256 = (Get-FileHash -Path $msiOut -Algorithm SHA256).Hash.ToLowerInvariant()
 $updateManifest = [ordered]@{
