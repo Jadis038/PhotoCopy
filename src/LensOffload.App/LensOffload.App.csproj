@@ -10,9 +10,9 @@
     <Product>重影</Product>
     <Company>Галин / 重影开源项目 (ChongYing)</Company>
     <Description>重影 — 摄影师专用高速自动导卡、回读校验、相机机型分类与安全弹出工具</Description>
-    <Version>1.11.0</Version>
-    <AssemblyVersion>1.11.0.0</AssemblyVersion>
-    <FileVersion>1.11.0.0</FileVersion>
+    <Version>1.12.0</Version>
+    <AssemblyVersion>1.12.0.0</AssemblyVersion>
+    <FileVersion>1.12.0.0</FileVersion>
     <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>

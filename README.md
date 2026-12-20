@@ -53,7 +53,7 @@
 
 ## 下载与安装
 
-1. 前往本仓库的 [Releases 页面](https://github.com/Jadis038/PhotoCopy/releases/latest) 下载最新 `.msi` 安装包（当前版本：`ChongYing-v1.11-win-x64.msi`，约 73 MB，内置运行库与 rclone 引擎，双击即装）。
+1. 前往本仓库的 [Releases 页面](https://github.com/Jadis038/PhotoCopy/releases/latest) 下载最新 `.msi` 安装包（当前版本：`ChongYing-v1.12-win-x64.msi`，约 73 MB，内置运行库与 rclone 引擎，双击即装）。
 2. 双击 `.msi` 完成安装，安装结束后会自动在桌面放置 **重影** 快捷方式、添加开始菜单入口并尝试自动固定到“开始”。
 
 ---

@@ -1,8 +1,8 @@
 {
-    "version":  "1.11.0",
-    "tag":  "v1.11",
-    "msiFileName":  "ChongYing-v1.11-win-x64.msi",
-    "downloadUrl":  "https://github.com/Jadis038/PhotoCopy/releases/download/v1.11/ChongYing-v1.11-win-x64.msi",
-    "sha256":  "ac9945a2d3b2bcb8b7c742fd633c4019b9c8d5f6c90bada9801f54f3a2358082",
-    "notes":  "v1.11: 模式选择页与主工作台双屏优化1号屏自适应全屏、专项优化CHIPFANCER/ZTYLUS/TOPSSD/至誉科技CFB卡与SanDisk/Kingston/Samsung/Lexar SD卡精准识别、过滤移动硬盘与U盘、新增镜像优先测速自动更新、优化i5-7500+HDD低配机性能"
+    "version":  "1.12.0",
+    "tag":  "v1.12",
+    "msiFileName":  "ChongYing-v1.12-win-x64.msi",
+    "downloadUrl":  "https://github.com/Jadis038/PhotoCopy/releases/download/v1.12/ChongYing-v1.12-win-x64.msi",
+    "sha256":  "16f696a8a0e698ea3d792eefa58d3afd05f193af79b84143f3c7a2e11df1a6a1",
+    "notes":  "v1.12: 模式选择界面与主工作台双屏优化1号屏自适应全屏、底部署名角标完整显示（含Google Gemini Neon）、修复更新清单UTF-8无BOM编码、精准识别CHIPFANCER/ZTYLUS/TOPSSD/至誉科技CFB卡与SanDisk/Kingston/Samsung/Lexar SD卡"
 }
