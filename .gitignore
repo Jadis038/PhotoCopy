@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+dist/
+*.user
+*.suo
+.vs/
+TestResults/
+engine/*.exe
+!engine/README.md

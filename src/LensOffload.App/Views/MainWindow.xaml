@@ -1,0 +1,387 @@
+<Window x:Class="LensOffload.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="重影 — 摄影师智能导卡工作台"
+        Width="1220" Height="780"
+        MinWidth="920" MinHeight="640"
+        WindowStartupLocation="Manual"
+        Background="{StaticResource BgCanvasBrush}"
+        Icon="/Assets/app.ico">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Chromatic Accent Line (Ultra-lightweight vector brush) -->
+        <Rectangle Grid.Row="0" Fill="{StaticResource ChongYingAccentGradient}"/>
+
+        <!-- Main Workspace Content -->
+        <Grid Grid.Row="1" Margin="22,16,22,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Row 0: Header Bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="44" Height="44" CornerRadius="10" Background="White" Padding="2" Margin="0,0,12,0" BorderBrush="#334155" BorderThickness="1">
+                        <Image Source="/Assets/app_icon.png" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="重影" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <Border Background="#152736" BorderBrush="#26506B" BorderThickness="1" CornerRadius="5" Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="VersionText" Text="v1.11" FontSize="11" Foreground="{StaticResource AccentCyanBrush}" FontWeight="SemiBold"/>
+                            </Border>
+                            <Border x:Name="EngineBadge" Background="#122C24" BorderBrush="#1F5947" BorderThickness="1" CornerRadius="5" Padding="8,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="EngineBadgeText" Text="rclone 校验引擎就绪" FontSize="11" Foreground="{StaticResource SuccessGreenBrush}"/>
+                            </Border>
+                            <Border x:Name="MonitorBadge" Background="#1B2230" BorderBrush="#2E3A4F" BorderThickness="1" CornerRadius="5" Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="MonitorBadgeText" Text="1号屏全屏" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="精准识别 SD / CFB 相机卡（自动过滤移动硬盘与 U 盘） · rclone 高速拷贝与回读校验"
+                                   FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="ModeToggleButton" Click="ModeToggleButton_Click" Margin="0,0,10,0" Cursor="Hand"
+                            Background="Transparent" BorderThickness="0" Padding="0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="ModeBorder" Background="#14323D" BorderBrush="{StaticResource AccentCyanBrush}"
+                                        BorderThickness="1.2" CornerRadius="8" Padding="14,8">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{StaticResource AccentCyanBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{TemplateBinding Content}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ModeBorder" Property="Background" Value="#1B4352"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <Button x:Name="CheckUpdateButton" Content="检查更新" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" Click="CheckUpdateButton_Click"/>
+                    <Button Content="偏好设置" Style="{StaticResource SecondaryButtonStyle}" Click="SettingsButton_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Row 1: Auto-Update Banner (Collapsed until update detected/downloading) -->
+            <Border x:Name="UpdateBanner" Grid.Row="1" Visibility="Collapsed"
+                    Background="#142636" BorderBrush="#266482" BorderThickness="1" CornerRadius="9"
+                    Padding="14,9" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="UpdateStatusText" Grid.Column="0" FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentCyanBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar x:Name="UpdateProgressBar" Grid.Column="1" Height="7" Minimum="0" Maximum="100" Value="0"
+                                 Style="{StaticResource StudioProgressBarStyle}" VerticalAlignment="Center" Margin="12,0"/>
+                    <Button x:Name="InstallUpdateNowButton" Grid.Column="2" Content="立即安装更新" Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="12,5" FontSize="12" Visibility="Collapsed" Click="InstallUpdateNowButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Row 2: Destination & Date Filter Bar -->
+            <Border Grid.Row="2" Background="{StaticResource CardSurfaceGradient}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="活动目标目录：" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TargetFolderText" Grid.Column="1" FontSize="13.5" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" Margin="6,0,14,0"/>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="拍摄日期：" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <DatePicker x:Name="FilterDatePicker" Width="125" SelectedDateChanged="FilterDatePicker_SelectedDateChanged"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="3" Content="更改目录" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" FontSize="12" Margin="0,0,8,0" Click="ChangeBaseDirButton_Click"/>
+                    <Button Grid.Column="4" Content="打开文件夹" Style="{StaticResource SecondaryButtonStyle}" Padding="12,6" FontSize="12" Click="OpenTargetFolderButton_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Row 3: Detected Camera Cards Panel -->
+            <Border Grid.Row="3" Background="{StaticResource CardSurfaceGradient}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="相机存储卡槽位 (SD / CFexpress Type B)" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock x:Name="CardFilterSummaryText" Text=" — 热插拔监听中" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="刷新检测" Style="{StaticResource SecondaryButtonStyle}" Padding="11,5" FontSize="12" Margin="0,0,8,0" Click="RefreshCardsButton_Click"/>
+                            <Button x:Name="ManualImportButton" Content="立即导入选中卡" Style="{StaticResource PrimaryButtonStyle}" Padding="13,5" FontSize="12" Margin="0,0,8,0" Click="ManualImportButton_Click"/>
+                            <Button x:Name="ManualEjectButton" Content="安全弹出选中卡" Style="{StaticResource SecondaryButtonStyle}" Padding="11,5" FontSize="12" Click="ManualEjectButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <ListBox x:Name="CardsListBox" Background="Transparent" BorderThickness="0" SelectionMode="Single"
+                                 VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto" MaxHeight="116">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0,0,10,6"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="CardItemBd" Background="#111620" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                                        BorderThickness="1.5" CornerRadius="10" Padding="13,9" MinWidth="285" Cursor="Hand">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="CardItemBd" Property="BorderBrush" Value="{StaticResource AccentCyanBrush}"/>
+                                                        <Setter TargetName="CardItemBd" Property="Background" Value="#142330"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="CardItemBd" Property="Background" Value="#192130"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="{Binding DriveNameShort}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{Binding VolumeLabel}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,8,0"/>
+                                            <Border Background="#1B2E42" BorderBrush="#2D5270" BorderThickness="1" CornerRadius="4" Padding="6,1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding MediaKindDisplay}" FontSize="10.5" FontWeight="SemiBold" Foreground="#7DD3FC"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding DiskModel}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxWidth="270"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                            <TextBlock Text="{Binding CapacityDisplay}" FontSize="11" Foreground="#94A3B8" Margin="0,0,10,0"/>
+                                            <TextBlock Text="{Binding DetectionReason}" FontSize="11" Foreground="{StaticResource SuccessGreenBrush}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <Border x:Name="EmptyCardBanner" Background="#111620" BorderBrush="#242E40" BorderThickness="1" CornerRadius="9" Padding="18,16">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="EmptyCardTitle" Text="等待插入 SD / CFexpress Type B 存储卡..." FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="EmptyCardSubtitle" Text="已针对 CHIPFANCER / ZTYLUS / TOPSSD / 至誉科技 CFB 卡与 SanDisk / Kingston / Samsung / Lexar SD 卡专项优化，自动排除移动硬盘与 U 盘" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Row 4: Live Studio Metric Tiles + Progress & One-Click Cut -->
+            <Border Grid.Row="4" Background="{StaticResource CardSurfaceGradient}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="1" CornerRadius="10" Padding="16,14" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Compact 4-Metric Telemetry Strip -->
+                    <Grid Grid.Row="0" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.2*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1.2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#111620" BorderBrush="#222C3E" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="当前状态" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="StatusHeadlineText" Text="就绪 — 等待存储卡导入任务" FontSize="13.5" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="#111620" BorderBrush="#222C3E" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="实时传输速率" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="SpeedStatsText" Text="--" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Background="#111620" BorderBrush="#222C3E" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="文件进度 / 已校验" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="FileCountStatsText" Text="0 / 0" FontSize="14" FontWeight="Bold" Foreground="{StaticResource SuccessGreenBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="6" Background="#111620" BorderBrush="#222C3E" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                            <StackPanel>
+                                <TextBlock Text="已识别机型分类" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="ModelSummaryText" Text="--" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource WarningAmberBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <ProgressBar x:Name="MainProgressBar" Grid.Row="1" Minimum="0" Maximum="100" Value="0"
+                                 Style="{StaticResource StudioProgressBarStyle}" Margin="0,0,0,8"/>
+
+                    <TextBlock x:Name="CurrentFileText" Grid.Row="2" Text="提示：默认开启 rclone 回读校验，机械硬盘自动启用顺序写入以保障流畅运行"
+                               FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,0,10"/>
+
+                    <!-- Switches + One-Click Delete Source + Cancel -->
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                            <CheckBox x:Name="QuickVerifyCheckBox" Content="默认回读校验 (rclone)" IsChecked="True" Margin="0,0,18,0" Click="QuickOption_Changed"/>
+                            <CheckBox x:Name="QuickAutoCutCheckBox" Content="校验通过后自动剪切(删卡内原文件)" Margin="0,0,18,0" Click="QuickOption_Changed"/>
+                            <CheckBox x:Name="QuickAutoEjectCheckBox" Content="多设备模式导完自动安全弹卡" IsChecked="True" Click="QuickOption_Changed"/>
+                        </WrapPanel>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="DeleteOriginalsButton" Content="一键删除卡内原文件 (仅删已校验)" Style="{StaticResource DangerButtonStyle}"
+                                    IsEnabled="False" Margin="0,0,8,0" Click="DeleteOriginalsButton_Click"/>
+                            <Button x:Name="CancelJobButton" Content="取消任务" Style="{StaticResource SecondaryButtonStyle}"
+                                    IsEnabled="False" Click="CancelJobButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Row 5: Virtualized File List & Logs -->
+            <TabControl Grid.Row="5" Background="Transparent" BorderBrush="{StaticResource BorderSubtleBrush}">
+                <TabControl.Resources>
+                    <Style TargetType="TabItem">
+                        <Setter Property="Background" Value="#141923"/>
+                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Padding" Value="15,7"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TabItem">
+                                    <Border x:Name="TabBd" Background="{TemplateBinding Background}" BorderBrush="{StaticResource BorderSubtleBrush}"
+                                            BorderThickness="1,1,1,0" CornerRadius="7,7,0,0" Padding="{TemplateBinding Padding}" Margin="0,0,5,0">
+                                        <ContentPresenter ContentSource="Header"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="TabBd" Property="Background" Value="{StaticResource BgCardBrush}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource AccentCyanBrush}"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </TabControl.Resources>
+
+                <TabItem Header="导入文件清单与校验状态">
+                    <DataGrid x:Name="FilesDataGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                              VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                              Background="{StaticResource BgCardBrush}" Foreground="{StaticResource TextPrimaryBrush}"
+                              RowBackground="#171D29" AlternatingRowBackground="#141924"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#232B3A"
+                              BorderThickness="0" HeadersVisibility="Column" FontSize="12.5" RowHeight="28">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#111620"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="10,7"/>
+                                <Setter Property="BorderBrush" Value="#252E3F"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="文件名" Binding="{Binding FileName}" Width="200"/>
+                            <DataGridTextColumn Header="类型" Binding="{Binding Kind}" Width="72"/>
+                            <DataGridTextColumn Header="识别机型" Binding="{Binding CameraModelShort}" Width="110"/>
+                            <DataGridTextColumn Header="拍摄时间" Binding="{Binding CaptureTime, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="160"/>
+                            <DataGridTextColumn Header="大小 (MB)" Binding="{Binding SizeMB}" Width="95"/>
+                            <DataGridTextColumn Header="状态" Binding="{Binding StatusText}" Width="140"/>
+                            <DataGridTextColumn Header="目标路径" Binding="{Binding DestinationPath}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+
+                <TabItem Header="运行日志 (设备识别 / 过滤记录 / rclone / 安全弹出 / 更新)">
+                    <TextBox x:Name="LogTextBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" Background="#0F131B" Foreground="#CBD5E1"
+                             BorderThickness="0" Padding="12" FontFamily="Consolas, Microsoft YaHei UI" FontSize="12"/>
+                </TabItem>
+            </TabControl>
+        </Grid>
+
+        <!-- Bottom Studio Status & Author Credits Bar -->
+        <Border Grid.Row="2" Background="#0A0D12" BorderBrush="#1E2636" BorderThickness="0,1,0,0" Padding="22,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="FooterHintText" Grid.Column="0"
+                           Text="开源协议：MIT License · 仓库：github.com/Jadis038/PhotoCopy"
+                           FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1"
+                           Text="作者：Галин  |  软件图标：Ho Wing Own（Google Nano Banan 3修改）  |  开发：Google Gemini Neo（Antigravity）"
+                           FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

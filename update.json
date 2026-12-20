@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.11.0",
+    "tag":  "v1.11",
+    "msiFileName":  "ChongYing-v1.11-win-x64.msi",
+    "downloadUrl":  "https://github.com/Jadis038/PhotoCopy/releases/download/v1.11/ChongYing-v1.11-win-x64.msi",
+    "sha256":  "8982a9324b5c95dbe197d4656b66683be32b6d2cea6d9063170755325e08d45c",
+    "notes":  "v1.11: 双屏优化1号屏全屏、专项优化CHIPFANCER/ZTYLUS/TOPSSD/至誉科技CFB卡与SanDisk/Kingston/Samsung/Lexar SD卡精准识别、过滤移动硬盘与U盘、新增镜像优先测速自动更新、优化i5-7500+HDD低配机性能并大幅缩减安装包体积"
+}

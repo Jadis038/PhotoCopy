@@ -1,0 +1,96 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="重影"
+           Manufacturer="Галин / 重影开源项目 (ChongYing)"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="E8B4A10F-7C39-4E81-A510-9F72D3C58A01"
+           Language="2052"
+           Codepage="65001"
+           Scope="perUser"
+           Compressed="yes">
+
+    <SummaryInformation Description="重影 — 摄影师高速导卡、回读校验、相机机型分类与安全弹出工具"
+                        Manufacturer="Галин / 重影开源项目 (ChongYing)" />
+
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本的 [ProductName]，无需降级安装。"
+                  AllowSameVersionUpgrades="yes" />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- App Icon used for shortcuts and Add/Remove Programs -->
+    <Icon Id="AppIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/Jadis038/PhotoCopy" />
+    <Property Id="ARPCOMMENTS" Value="重影开源摄影导卡工具（支持 Windows 10 21H2 及以上）" />
+
+    <!-- Directory layout: %LocalAppData%\Programs\重影 + Desktop + Start Menu -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsLocalFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="重影" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="重影" />
+    </StandardDirectory>
+
+    <!-- Harvest all published self-contained files (ChongYing.exe, DLLs, engine\rclone.exe, etc.) -->
+    <ComponentGroup Id="PublishedAppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**" />
+    </ComponentGroup>
+
+    <!-- Pin-to-Start helper script -->
+    <Component Id="PinScriptComponent" Directory="INSTALLFOLDER" Guid="7C5A8E2B-1A3F-4D29-9D1C-2B6E4A103F11">
+      <File Id="PinToStartPs1" Source="$(var.PinScriptPath)" KeyPath="yes" />
+    </Component>
+
+    <!-- Desktop Shortcut -->
+    <Component Id="DesktopShortcutComponent" Directory="DesktopFolder" Guid="7C5A8E2B-1A3F-4D29-9D1C-2B6E4A103F22">
+      <Shortcut Id="DesktopAppShortcut"
+                Name="重影"
+                Description="重影 — 摄影师高速自动导卡与分类工具"
+                Target="[INSTALLFOLDER]ChongYing.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico" />
+      <RegistryValue Root="HKCU" Key="Software\ChongYing" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Start Menu Shortcut -->
+    <Component Id="StartMenuShortcutComponent" Directory="ApplicationProgramsFolder" Guid="7C5A8E2B-1A3F-4D29-9D1C-2B6E4A103F33">
+      <Shortcut Id="StartMenuAppShortcut"
+                Name="重影"
+                Description="重影 — 摄影师高速自动导卡与分类工具"
+                Target="[INSTALLFOLDER]ChongYing.exe"
+                WorkingDirectory="INSTALLFOLDER"
+                Icon="AppIcon.ico">
+        <ShortcutProperty Key="System.AppUserModel.ID" Value="ChongYing.PhotoOffload.App" />
+      </Shortcut>
+      <RemoveFolder Id="CleanStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\ChongYing" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <!-- Post-install best-effort Pin to Start Menu in user session -->
+    <SetProperty Id="PinToStartCmd"
+                 Value="&quot;[SystemFolder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]PinToStart.ps1&quot;"
+                 Before="PinToStartAction"
+                 Sequence="execute" />
+
+    <CustomAction Id="PinToStartAction"
+                  ExeCommand="[PinToStartCmd]"
+                  Directory="INSTALLFOLDER"
+                  Execute="immediate"
+                  Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="PinToStartAction" After="InstallFinalize" Condition="NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <Feature Id="MainFeature" Title="重影主程序" Level="1">
+      <ComponentGroupRef Id="PublishedAppFiles" />
+      <ComponentRef Id="PinScriptComponent" />
+      <ComponentRef Id="DesktopShortcutComponent" />
+      <ComponentRef Id="StartMenuShortcutComponent" />
+    </Feature>
+  </Package>
+</Wix>
